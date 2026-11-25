@@ -56,7 +56,7 @@
             <h2>Approach</h2>
             <p>I produced a first prototype, WedWise, from a single prompt in Google AI Studio and demonstrated it at the Digital Skills Festival AI Futures session in February 2026. I then rebuilt the product entirely over approximately three months, using Claude Code for AI-assisted development and debugging, so that every part of the architecture was deliberate rather than generated.</p>
             <h2>Architecture</h2>
-            <p>The client is built with React and Vite, with Zustand managing application state. Supabase provides authentication, a PostgreSQL database and Edge Functions for server-side logic. Stripe Connect handles vendor payments and the platform's commission.</p>
+            <p>Nupcial follows a client-server architecture. The client is a React and Vite single-page app, with Zustand managing application state, served from Hostinger at nupcial.app. Supabase is the server side: it provides authentication, a PostgreSQL database and Edge Functions for server-side logic. The Edge Functions call Google's AI API for the planning assistant and Stripe Connect for vendor payments and the platform's commission.</p>
             <h2>Key decisions</h2>
             <ul>
               <li><strong>Data isolation by design.</strong> Row-level security in the database means each couple can only ever read and change their own wedding data, enforced at the data layer rather than in the interface.</li>
@@ -70,26 +70,35 @@
           </article>
           <aside class="side">
             <figure class="arch side-box">
-              <svg viewBox="0 0 300 330" role="img" aria-label="Nupcial architecture: a React, Vite and Zustand client connects to Supabase for authentication, a PostgreSQL database with row-level security, and Edge Functions, which connect to Stripe Connect for payments.">
-                <g class="arch-links"><path d="M150 74 V112"/><path d="M150 226 V256"/></g>
+              <svg viewBox="0 0 300 470" role="img" aria-label="Nupcial architecture: Hostinger serves the React app to the browser. The browser connects to Supabase for authentication, a PostgreSQL database with row-level security, and Edge Functions. The Edge Functions call Google's AI API for the planning assistant and Stripe Connect for vendor payments.">
+                <g class="arch-links"><path d="M150 74 V102"/><path d="M150 176 V206"/><path d="M209 300 V330 H80 V364"/><path d="M209 330 H220 V364"/></g>
                 <rect class="a-box" x="20" y="14" width="260" height="60" rx="8"/>
-                <text x="150" y="40" class="a-title" text-anchor="middle">Client</text>
-                <text x="150" y="60" class="a-sub" text-anchor="middle">React, Vite, Zustand</text>
-                <rect class="a-box a-main" x="20" y="112" width="260" height="114" rx="8"/>
-                <text x="150" y="136" class="a-title" text-anchor="middle">Supabase</text>
-                <rect class="a-chip" x="34" y="150" width="114" height="28" rx="5"/>
-                <text x="91" y="169" class="a-chip-t" text-anchor="middle">Authentication</text>
-                <rect class="a-chip" x="152" y="150" width="114" height="28" rx="5"/>
-                <text x="209" y="169" class="a-chip-t" text-anchor="middle">Edge Functions</text>
-                <rect class="a-chip" x="34" y="184" width="232" height="28" rx="5"/>
-                <text x="150" y="203" class="a-chip-t" text-anchor="middle">PostgreSQL with row-level security</text>
-                <rect class="a-box" x="20" y="256" width="260" height="60" rx="8"/>
-                <text x="150" y="282" class="a-title" text-anchor="middle">Stripe Connect</text>
-                <text x="150" y="302" class="a-sub" text-anchor="middle">Vendor payments and commission</text>
+                <text x="150" y="40" class="a-title" text-anchor="middle">Web hosting: Hostinger</text>
+                <text x="150" y="60" class="a-sub" text-anchor="middle">Serves the app at nupcial.app</text>
+                <rect class="a-box" x="20" y="102" width="260" height="74" rx="8"/>
+                <text x="150" y="128" class="a-title" text-anchor="middle">Browser</text>
+                <text x="150" y="148" class="a-sub" text-anchor="middle">React, Vite, Zustand</text>
+                <text x="150" y="165" class="a-sub" text-anchor="middle">Couples, guests and vendors</text>
+                <rect class="a-box a-main" x="20" y="206" width="260" height="124" rx="8"/>
+                <text x="150" y="230" class="a-title" text-anchor="middle">Supabase (server)</text>
+                <rect class="a-chip" x="34" y="244" width="114" height="28" rx="5"/>
+                <text x="91" y="263" class="a-chip-t" text-anchor="middle">Authentication</text>
+                <rect class="a-chip" x="152" y="244" width="114" height="28" rx="5"/>
+                <text x="209" y="263" class="a-chip-t" text-anchor="middle">Edge Functions</text>
+                <rect class="a-chip" x="34" y="280" width="232" height="28" rx="5"/>
+                <text x="150" y="299" class="a-chip-t" text-anchor="middle">PostgreSQL with row-level security</text>
+                <rect class="a-box" x="20" y="364" width="122" height="76" rx="8"/>
+                <text x="81" y="390" class="a-title" text-anchor="middle">Google AI API</text>
+                <text x="81" y="410" class="a-sub" text-anchor="middle">AI planning</text>
+                <text x="81" y="426" class="a-sub" text-anchor="middle">assistant</text>
+                <rect class="a-box" x="158" y="364" width="122" height="76" rx="8"/>
+                <text x="219" y="390" class="a-title" text-anchor="middle">Stripe Connect</text>
+                <text x="219" y="410" class="a-sub" text-anchor="middle">Vendor payments</text>
+                <text x="219" y="426" class="a-sub" text-anchor="middle">and commission</text>
               </svg>
-              <figcaption>Simplified architecture</figcaption>
+              <figcaption>Simplified client-server architecture</figcaption>
             </figure>
-            <div class="side-box"><h3>Tools</h3><p>React, Vite, Zustand, Supabase, Stripe Connect, Git and GitHub, Claude Code</p></div>
+            <div class="side-box"><h3>Tools</h3><p>React, Vite, Zustand, Supabase, Stripe Connect, Google AI API, Hostinger, Git and GitHub, Claude Code</p></div>
           </aside>
         </div>
         <section class="collage-block" aria-labelledby="origin">

@@ -37,9 +37,9 @@
     <section class="page-head">
       <div class="wrap">
         <p class="crumbs"><a href="work.html">Work</a> / AI Deployment Sprint</p>
-        <h1>AI Deployment Sprint: from discovery to a working MVP for a UK manufacturer</h1>
+        <h1>AI Deployment Sprint: from discovery to a deployed MVP for a UK manufacturer</h1>
         <p>Leading discovery, business analysis and the build of a full-stack, rules-based MVP that removes repetitive design work, with people kept in control at every stage.</p>
-        <dl class="case-meta"><div><dt>Role</dt><dd>Team Lead</dd></div><div><dt>Period</dt><dd>October 2026 to present</dd></div><div><dt>Focus</dt><dd>Business analysis, solution design and build</dd></div><div><dt>Status</dt><dd>Selected by the client</dd></div></dl>
+        <dl class="case-meta"><div><dt>Role</dt><dd>Team Lead</dd></div><div><dt>Period</dt><dd>October 2026 to present</dd></div><div><dt>Focus</dt><dd>Business analysis, solution design and build</dd></div><div><dt>Status</dt><dd>Deployed at the client</dd></div></dl>
       </div>
     </section>
     <section class="section">
@@ -57,7 +57,7 @@
               <li><b>Analyse</b><span>Study design and production files in Python.</span></li>
               <li><b>Validate</b><span>Confirm the design rules with the client.</span></li>
               <li><b>Specify and build</b><span>Write the specification, then build in small stories.</span></li>
-              <li><b>Test and hand over</b><span>Check against approved files and document.</span></li>
+              <li><b>Test, deploy and hand over</b><span>Check against approved files, deploy and document.</span></li>
             </ol>
             <h2>Discovery and analysis</h2>
             <ul>
@@ -73,14 +73,53 @@
             </ul>
             <h2>Outcome</h2>
             <p>The MVP cut standard order preparation by over 99%, from about 25 minutes to 12 seconds, with outputs matching the client’s approved files and loading correctly in their production software. After trialling it, the client selected it as its chosen solution.</p>
-            <h2>Handover</h2>
-            <p>I produced user, maintenance and troubleshooting guides to support handover to the client.</p>
+            <h2>Deployment and handover</h2>
+            <p>In November 2026, I deployed the MVP to the client’s on-premises server, where it runs as a background service. Before go-live, I ran the full automated test suite on the server.</p>
+            <ul>
+              <li>Every later change goes through its own branch and automated checks on GitHub Actions (ruff, mypy, import-linter and pytest), and the server is updated only when the checks pass.</li>
+              <li>I produced installation, user, maintenance and troubleshooting guides, matched to the live set-up, to support handover to the client.</li>
+            </ul>
           </article>
           <aside class="side">
+            <figure class="arch side-box">
+              <svg viewBox="0 0 300 300" role="img" aria-label="MVP architecture: the design team uses a browser to reach a Flask web application on the client’s on-premises server. The application holds the user interface and the rules-based logic, with no AI inside, and reads and writes a SQLite database on the same server.">
+                <g class="arch-links"><path d="M150 88 V118"/><path d="M150 210 V228"/></g>
+                <rect class="a-box" x="20" y="14" width="260" height="74" rx="8"/>
+                <text x="150" y="40" class="a-title" text-anchor="middle">Browser</text>
+                <text x="150" y="60" class="a-sub" text-anchor="middle">Design team: uploads orders,</text>
+                <text x="150" y="77" class="a-sub" text-anchor="middle">approves each stage</text>
+                <rect class="a-box a-main" x="20" y="118" width="260" height="168" rx="8"/>
+                <text x="150" y="142" class="a-title" text-anchor="middle">Client’s on-premises server</text>
+                <rect class="a-chip" x="34" y="156" width="232" height="54" rx="5"/>
+                <text x="150" y="178" class="a-chip-t" text-anchor="middle">Flask web application (Python)</text>
+                <text x="150" y="197" class="a-chip-t" text-anchor="middle">Interface and rules-based logic, no AI</text>
+                <rect class="a-chip" x="34" y="228" width="232" height="44" rx="5"/>
+                <text x="150" y="255" class="a-chip-t" text-anchor="middle">SQLite database</text>
+              </svg>
+              <figcaption>Simplified client-server architecture</figcaption>
+            </figure>
+            <figure class="arch side-box">
+              <svg viewBox="0 0 300 330" role="img" aria-label="How each change reaches the server: a written specification, then Claude Code working on one branch per story, then automated checks on GitHub Actions, then my review and merge, then the server is updated.">
+                <g class="arch-links"><path d="M150 58 V72"/><path d="M150 116 V130"/><path d="M150 188 V202"/><path d="M150 246 V260"/></g>
+                <rect class="a-box" x="20" y="14" width="260" height="44" rx="8"/>
+                <text x="150" y="41" class="a-chip-t" text-anchor="middle">Written specification and user story</text>
+                <rect class="a-box" x="20" y="72" width="260" height="44" rx="8"/>
+                <text x="150" y="99" class="a-chip-t" text-anchor="middle">Claude Code builds it on its own branch</text>
+                <rect class="a-box a-main" x="20" y="130" width="260" height="58" rx="8"/>
+                <text x="150" y="154" class="a-chip-t" text-anchor="middle">Automated checks on GitHub Actions</text>
+                <text x="150" y="173" class="a-sub" text-anchor="middle">ruff, mypy, import-linter, pytest</text>
+                <rect class="a-box" x="20" y="202" width="260" height="44" rx="8"/>
+                <text x="150" y="229" class="a-chip-t" text-anchor="middle">My review, then merge</text>
+                <rect class="a-box" x="20" y="260" width="260" height="44" rx="8"/>
+                <text x="150" y="287" class="a-chip-t" text-anchor="middle">Server updated once checks pass</text>
+              </svg>
+              <figcaption>How each change reaches the server</figcaption>
+            </figure>
+            <p class="arch-note">Simplified view. Client systems and file details are left out for confidentiality.</p>
             <div class="side-box"><h3>Result</h3><p>Standard order preparation cut by over 99%, from about 25 minutes to 12 seconds</p></div>
             <div class="side-box"><h3>Key figures</h3><p>130 files analysed, over 40 rules validated with the client</p></div>
             <div class="side-box"><h3>Methods</h3><p>BPMN, root cause analysis, functional and non-functional requirements, MoSCoW, acceptance criteria, options appraisal</p></div>
-            <div class="side-box"><h3>Tools</h3><p>Python, Flask, SQLite, pytest, ruff, mypy, import-linter, Git, Lucidchart, Claude Code</p></div>
+            <div class="side-box"><h3>Tools</h3><p>Python, Flask, SQLite, pytest, ruff, mypy, import-linter, Git, GitHub Actions, Lucidchart, Claude Code</p></div>
             <div class="side-box"><h3>Programme</h3><p>Funded by Innovate UK, delivered by Manchester Digital with Manchester Metropolitan University</p></div>
           </aside>
         </div>

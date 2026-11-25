@@ -181,6 +181,8 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; }
 .a-chip { fill: var(--surface); stroke: var(--line); }
 .a-chip-t { font-family: var(--body); font-size: 11.5px; fill: var(--ink); }
 .arch figcaption { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 8px; }
+.arch + .arch { margin-top: 16px; }
+.arch-note { color: var(--muted); font-size: .85rem; margin: 10px 0 16px; }
 
 /* Approach page */
 .step-detail { display: grid; grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 40px 0; border-top: 1px solid var(--line); }
