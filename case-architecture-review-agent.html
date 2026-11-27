@@ -48,11 +48,12 @@
           <article class="prose">
             <h2>Demo</h2>
             <div class="video-frame">
-              <video controls preload="metadata" src="https://github.com/user-attachments/assets/348b8797-46d8-4512-8cd6-3cd5c7f216cb">
-                <a href="https://github.com/user-attachments/assets/348b8797-46d8-4512-8cd6-3cd5c7f216cb" target="_blank" rel="noopener">Watch the demo video</a>
+              <video controls preload="metadata" playsinline poster="assets/img/cases/agent-demo-poster.jpg">
+                <source src="assets/video/architecture-review-agent-demo.mp4" type="video/mp4">
+                <a href="assets/video/architecture-review-agent-demo.mp4">Download the demo video</a>
               </video>
             </div>
-            <p class="video-link">80 seconds, captions only. If the video does not play here, <a href="https://github.com/user-attachments/assets/348b8797-46d8-4512-8cd6-3cd5c7f216cb" target="_blank" rel="noopener">watch it on GitHub</a>.</p>
+            <p class="video-link">80 seconds, captions only, no sound needed. You can also <a href="https://github.com/user-attachments/assets/348b8797-46d8-4512-8cd6-3cd5c7f216cb" target="_blank" rel="noopener">watch it on GitHub</a>.</p>
             <h2>What it is</h2>
             <p>A Claude Code plugin that drafts an architecture review of a design proposal. It checks the proposal against the team’s own architecture principles, architecture decision records (ADRs) and non-functional requirements (NFRs), and gives the evidence for every finding. It grades findings with fixed severity rules, draws context and component diagrams, and drafts ADRs for decisions not yet recorded.</p>
             <p>It never approves or rejects a proposal. The decision is always left to the architect.</p>
@@ -77,6 +78,59 @@
             <p>This is part one of a larger project. Version 2 will be an app that architects can use directly, built on the same agent.</p>
           </article>
           <aside class="side">
+            <figure class="arch side-box">
+              <svg viewBox="0 0 300 512" role="img" aria-label="How a review works: the team's design proposal, architecture principles, ADRs and NFRs go into the Claude Code plugin, which applies fixed severity rules, boundary rules and a review template. It produces a draft review with evidence for every finding, a severity of High, Medium or Low, context and component diagrams, and draft ADRs. The architect then decides; the agent never approves or rejects.">
+                <g class="arch-links"><path d="M150 118 V146"/><path d="M150 264 V292"/><path d="M150 410 V438"/></g>
+                <rect class="a-box" x="20" y="14" width="260" height="104" rx="8"/>
+                <text x="150" y="38" class="a-title" text-anchor="middle">Inputs from the team</text>
+                <rect class="a-chip" x="34" y="52" width="114" height="26" rx="5"/>
+                <text x="91" y="70" class="a-chip-t" text-anchor="middle">Design proposal</text>
+                <rect class="a-chip" x="152" y="52" width="114" height="26" rx="5"/>
+                <text x="209" y="70" class="a-chip-t" text-anchor="middle">Principles</text>
+                <rect class="a-chip" x="34" y="84" width="114" height="26" rx="5"/>
+                <text x="91" y="102" class="a-chip-t" text-anchor="middle">ADRs</text>
+                <rect class="a-chip" x="152" y="84" width="114" height="26" rx="5"/>
+                <text x="209" y="102" class="a-chip-t" text-anchor="middle">NFRs</text>
+                <rect class="a-box a-main" x="20" y="146" width="260" height="118" rx="8"/>
+                <text x="150" y="170" class="a-title" text-anchor="middle">Claude Code plugin</text>
+                <text x="150" y="188" class="a-sub" text-anchor="middle">architecture-review</text>
+                <rect class="a-chip" x="34" y="198" width="114" height="26" rx="5"/>
+                <text x="91" y="216" class="a-chip-t" text-anchor="middle">Severity rules</text>
+                <rect class="a-chip" x="152" y="198" width="114" height="26" rx="5"/>
+                <text x="209" y="216" class="a-chip-t" text-anchor="middle">Boundary rules</text>
+                <rect class="a-chip" x="34" y="230" width="232" height="26" rx="5"/>
+                <text x="150" y="248" class="a-chip-t" text-anchor="middle">Review template</text>
+                <rect class="a-box" x="20" y="292" width="260" height="118" rx="8"/>
+                <text x="150" y="316" class="a-title" text-anchor="middle">Draft review</text>
+                <text x="150" y="338" class="a-sub" text-anchor="middle">Findings with evidence</text>
+                <text x="150" y="356" class="a-sub" text-anchor="middle">High, Medium or Low severity</text>
+                <text x="150" y="374" class="a-sub" text-anchor="middle">Context and component diagrams</text>
+                <text x="150" y="392" class="a-sub" text-anchor="middle">Draft ADRs</text>
+                <rect class="a-box" x="20" y="438" width="260" height="62" rx="8"/>
+                <text x="150" y="463" class="a-title" text-anchor="middle">The architect decides</text>
+                <text x="150" y="483" class="a-sub" text-anchor="middle">The agent never approves or rejects</text>
+              </svg>
+              <figcaption>How a review works</figcaption>
+            </figure>
+            <figure class="arch side-box">
+              <svg viewBox="0 0 300 322" role="img" aria-label="How it was tested: three fictional organisations, then 20 tests with answer keys written before the agent existed, 16 review tests and 4 boundary tests, then claude plugin eval run with and without the plugin, then all results published, including the missed targets.">
+                <g class="arch-links"><path d="M150 84 V98"/><path d="M150 158 V172"/><path d="M150 232 V246"/></g>
+                <rect class="a-box" x="20" y="14" width="260" height="70" rx="8"/>
+                <text x="150" y="38" class="a-chip-t" text-anchor="middle">Three fictional organisations</text>
+                <text x="150" y="56" class="a-sub" text-anchor="middle">a building society, a borough</text>
+                <text x="150" y="72" class="a-sub" text-anchor="middle">council and a software company</text>
+                <rect class="a-box" x="20" y="98" width="260" height="60" rx="8"/>
+                <text x="150" y="122" class="a-chip-t" text-anchor="middle">20 tests with answer keys</text>
+                <text x="150" y="141" class="a-sub" text-anchor="middle">16 review, 4 boundary, written first</text>
+                <rect class="a-box a-main" x="20" y="172" width="260" height="60" rx="8"/>
+                <text x="150" y="196" class="a-chip-t" text-anchor="middle">claude plugin eval</text>
+                <text x="150" y="215" class="a-sub" text-anchor="middle">with and without the plugin</text>
+                <rect class="a-box" x="20" y="246" width="260" height="60" rx="8"/>
+                <text x="150" y="270" class="a-chip-t" text-anchor="middle">All results published</text>
+                <text x="150" y="289" class="a-sub" text-anchor="middle">including the missed targets</text>
+              </svg>
+              <figcaption>How it was tested</figcaption>
+            </figure>
             <div class="side-box"><h3>Key results</h3><p>48 of 48 planted problems caught, 4 of 4 boundary tests passed, average score 0.86 with the plugin against 0.44 without it</p></div>
             <div class="side-box"><h3>Status</h3><p>Version 0.1.1, published under the MIT licence</p></div>
             <div class="side-box"><h3>Tools</h3><p>Claude Code (plugin and skills), claude plugin eval, Python, PowerShell, Mermaid, Markdown, Git and GitHub</p></div>
